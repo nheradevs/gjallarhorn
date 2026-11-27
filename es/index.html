@@ -8,22 +8,22 @@
 <meta name="author" content="Karen Gil">
 <meta name="theme-color" content="#1a1a1d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231a1a1d'/%3E%3Cpath d='M18 46V22l14 14 14-14v24' fill='none' stroke='%23fff2df' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="canonical" href="https://gjallarhorn.pages.dev/es/">
-<link rel="alternate" hreflang="en" href="https://gjallarhorn.pages.dev/">
-<link rel="alternate" hreflang="es" href="https://gjallarhorn.pages.dev/es/">
-<link rel="alternate" hreflang="x-default" href="https://gjallarhorn.pages.dev/">
+<link rel="canonical" href="https://gjallarhorn-dad.pages.dev/es/">
+<link rel="alternate" hreflang="en" href="https://gjallarhorn-dad.pages.dev/">
+<link rel="alternate" hreflang="es" href="https://gjallarhorn-dad.pages.dev/es/">
+<link rel="alternate" hreflang="x-default" href="https://gjallarhorn-dad.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gjallarhorn">
 <meta property="og:title" content="Gjallarhorn | Exhibición 3D inmersiva">
 <meta property="og:description" content="La Era Vikinga en Europa, 793-1066. Una exhibición 3D inmersiva.">
-<meta property="og:url" content="https://gjallarhorn.pages.dev/es/">
-<meta property="og:image" content="https://gjallarhorn.pages.dev/assets/og.jpg">
+<meta property="og:url" content="https://gjallarhorn-dad.pages.dev/es/">
+<meta property="og:image" content="https://gjallarhorn-dad.pages.dev/assets/og.jpg">
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gjallarhorn | Exhibición 3D inmersiva">
 <meta name="twitter:description" content="La Era Vikinga en Europa, 793-1066. Una exhibición 3D inmersiva.">
-<meta name="twitter:image" content="https://gjallarhorn.pages.dev/assets/og.jpg">
+<meta name="twitter:image" content="https://gjallarhorn-dad.pages.dev/assets/og.jpg">
 <link rel="preload" href="../fonts/zodiak-700-norm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/sentient-400-norm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/viking-warrior.glb" as="fetch" crossorigin>
@@ -148,48 +148,6 @@
 </footer>
 
 <script type="module" src="../assets/scene.js"></script>
-<script>
-  document.querySelectorAll('[data-more]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var body = document.getElementById(btn.getAttribute('aria-controls'));
-      if (!body) return;
-      var open = body.hasAttribute('hidden');
-      if (open) body.removeAttribute('hidden');
-      else body.setAttribute('hidden', '');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.textContent = open ? 'Leer menos' : 'Leer más';
-    });
-  });
-
-  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
-  var cue = document.getElementById('scrollCue');
-  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ticking = false;
-
-  function updatePanels() {
-    ticking = false;
-    var mid = innerHeight / 2;
-    panels.forEach(function (p) {
-      var inner = p.querySelector('.panel-inner');
-      if (!inner) return;
-      var r = p.getBoundingClientRect();
-      var dist = Math.abs(r.top + r.height / 2 - mid);
-      var fade = Math.max(0, Math.min(1, 1 - dist / (innerHeight * 0.55)));
-      inner.style.opacity = reduced ? 1 : fade.toFixed(3);
-      inner.style.transform = reduced ? 'none' : 'translateY(' + ((1 - fade) * 24).toFixed(1) + 'px)';
-      inner.style.visibility = fade < 0.02 ? 'hidden' : 'visible';
-    });
-    if (cue) cue.classList.toggle('is-gone', scrollY > 80);
-  }
-
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(updatePanels);
-  }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  updatePanels();
-</script>
+<script src="../js/ui.js" defer></script>
 </body>
 </html>

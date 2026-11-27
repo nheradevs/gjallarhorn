@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gjallarhorn.pages.dev/sitemap.xml
+Sitemap: https://gjallarhorn-dad.pages.dev/sitemap.xml
