@@ -162,7 +162,12 @@ h2.display-xs{font-size:clamp(1.5rem,3vw,2.3rem)}
   position:relative;z-index:10;
   min-height:100svh;display:grid;align-items:center;
   padding:clamp(6rem,15vh,9rem) var(--gutter) 4rem;
-  background:linear-gradient(180deg,rgba(26,26,29,0) 0%,var(--bg) 18%,var(--bg) 100%);
+  background:linear-gradient(180deg,
+    rgba(26,26,29,0) 0%,
+    rgba(26,26,29,.72) 22%,
+    rgba(26,26,29,.94) 46%,
+    #1a1a1d 74%,
+    #1a1a1d 100%);
 }
 .closing-inner{max-width:34rem;margin-inline:auto;text-align:center}
 .credits{list-style:none;padding:0;margin:2rem 0 1.5rem;display:grid;gap:.85rem;text-align:left}
@@ -175,30 +180,46 @@ h2.display-xs{font-size:clamp(1.5rem,3vw,2.3rem)}
 
 /* ---------- Responsive ---------- */
 @media (max-width:820px){
-  /* 3D becomes a fixed band on top; text scrolls under it in solid blocks,
-     so copy never sits on the model and long panels are never clipped. */
-  .stage{inset:0 0 auto 0;height:44svh}
-  main{padding-top:44svh}
-  .panel{min-height:auto;display:block;padding:0}
+  /* Full-bleed scene like the reference: no text background, copy anchored
+     bottom-left and scaled down so it sits on the dark part of the artwork. */
+  .stage{inset:0}
+  main{padding-top:0}
+  .panel{min-height:100svh;display:grid;align-items:end;padding:4.5rem var(--gutter) 1.75rem}
   .panel-inner{
-    max-width:100%;opacity:1;transform:none;visibility:visible;
-    background:var(--bg);
-    padding:1.5rem var(--gutter) 2.4rem;
-    border-top:1px solid var(--rule-soft);
+    max-width:22rem;opacity:1;transform:none;visibility:visible;
+    background:none;border:0;padding:0;
   }
-  .more-body,.caption{max-width:100%}
-  .display{font-size:clamp(2.1rem,8.4vw,3rem)}
-  h2.display-sm{font-size:clamp(1.75rem,6.8vw,2.4rem)}
-  .lead{font-size:1.06rem;margin-bottom:1.3rem}
-  .dropcap-p{font-size:1rem;line-height:1.68}
-  .closing{min-height:auto;padding:2rem var(--gutter) 3rem;background:var(--bg)}
-  .closing-inner{text-align:left}
-  .credits li span{display:block;min-width:0;margin-bottom:.1rem}
+  .more-body,.caption{max-width:22rem}
+  .display{font-size:clamp(1.7rem,6.6vw,2.3rem);line-height:1.08}
+  h2.display-sm{font-size:clamp(1.45rem,5.6vw,1.9rem)}
+  h2.display-xs{font-size:clamp(1.3rem,4.6vw,1.6rem)}
+  .over{font-size:.7rem;letter-spacing:.2em;margin-bottom:.45rem}
+  .lead{font-size:.98rem;line-height:1.55;margin-bottom:1rem}
+  .subtitle{font-size:.92rem;margin-bottom:.9rem}
+  .dropcap-p{font-size:.94rem;line-height:1.6;margin-bottom:.85rem}
+  .dropcap-p>.dropcap{font-size:2.5em}
+  .caption{font-size:.85rem;margin-top:1rem;padding-top:.8rem}
+  .more{padding:.7rem 1.2rem;font-size:.66rem}
+  .closing{
+    min-height:100svh;padding:4.5rem var(--gutter) 2rem;
+    background:linear-gradient(180deg,
+      rgba(26,26,29,0) 0%,
+      rgba(26,26,29,.75) 14%,
+      #1a1a1d 40%,
+      #1a1a1d 100%);
+  }
+  .closing-inner{text-align:left;max-width:24rem}
+  .credits{gap:.55rem;margin:1.4rem 0 1rem}
+  .credits li{font-size:.85rem}
+  .credits li span{display:block;min-width:0;margin-bottom:.1rem;font-size:.66rem}
+  .demo{font-size:.78rem}
   .masthead{justify-content:flex-end;transition:opacity .3s var(--ease),transform .3s var(--ease)}
   .masthead-title{display:none}
   body.is-scrolled .masthead{opacity:0;transform:translateY(-6px);pointer-events:none}
   .scroll-cue{display:none}
-  main::before,main::after{display:none}
+  /* Only a soft bottom fade for legibility, never a panel background */
+  main::before{display:none}
+  main::after{height:26vh;background:linear-gradient(0deg,rgba(26,26,29,.9),rgba(26,26,29,0))}
 }
 
 @media (prefers-reduced-motion:reduce){

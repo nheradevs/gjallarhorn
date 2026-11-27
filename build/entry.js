@@ -14,6 +14,7 @@ const loaderBar = document.getElementById('loader-bar');
 
 const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isSmall = matchMedia('(max-width: 780px)').matches;
+const isTablet = matchMedia('(max-width: 1024px)').matches;
 
 /* ---------- Renderer ---------- */
 const renderer = new THREE.WebGLRenderer({
@@ -78,15 +79,26 @@ new HDRLoader().load(
 /* ---------- Camera rig path, driven by scroll ---------- */
 /* Keyframes follow the reference rhythm: wide, closer, close on the face,
    pass to the side, then pull far away. */
-const KEYS = [
-  { t: 0.00, p: [-5.2, 2.2, 6.6], look: [-1.55, 1.55, 0] },
-  { t: 0.18, p: [-2.6, 1.9, 6.6], look: [-1.55, 1.75, 0] },
-  { t: 0.36, p: [1.2, 2.0, 6.8], look: [-1.55, 2.0, 0] },
-  { t: 0.54, p: [4.8, 2.6, 4.6], look: [-1.55, 2.15, 0] },
-  { t: 0.72, p: [5.8, 2.4, -2.4], look: [-1.55, 1.9, 0] },
-  { t: 0.88, p: [2.4, 2.6, -6.4], look: [-1.55, 1.75, 0] },
-  { t: 1.00, p: [-2.2, 2.4, -7.2], look: [-1.55, 1.8, 0] }
+const LOOK_X = isSmall ? 0 : isTablet ? -0.7 : -1.55;
+const PULL = isSmall ? 1.28 : isTablet ? 1.12 : 1;
+
+const RAW_KEYS = [
+  [0.00, [-5.2, 2.2, 6.6], 1.55],
+  [0.18, [-2.6, 1.9, 6.6], 1.75],
+  [0.36, [1.2, 2.0, 6.8], 2.0],
+  [0.54, [4.8, 2.6, 4.6], 2.15],
+  [0.72, [5.8, 2.4, -2.4], 1.9],
+  [0.88, [1.6, 2.8, -9.2], 1.9],
+  [1.00, [-4.4, 3.0, -13.5], 2.1]
 ];
+
+const KEYS = RAW_KEYS.map(function (k) {
+  return {
+    t: k[0],
+    p: [k[1][0] * PULL, k[1][1] * (isSmall ? 0.92 : 1), k[1][2] * PULL],
+    look: [LOOK_X, k[2] * (isSmall ? 0.72 : 1), 0]
+  };
+});
 
 const camPos = new THREE.Vector3();
 const camLook = new THREE.Vector3();
