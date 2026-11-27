@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gjallarhorn | Exhibición 3D inmersiva</title>
+<meta name="description" content="La Era Vikinga en Europa, 793-1066: una exhibición 3D inmersiva sobre los norteños que llegaron por mar, tomaron lo que quisieron y dejaron sus palabras.">
+<meta name="author" content="Karen Gil">
+<meta name="theme-color" content="#1a1a1d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231a1a1d'/%3E%3Cpath d='M18 46V22l14 14 14-14v24' fill='none' stroke='%23fff2df' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://gjallarhorn.pages.dev/es/">
+<link rel="alternate" hreflang="en" href="https://gjallarhorn.pages.dev/">
+<link rel="alternate" hreflang="es" href="https://gjallarhorn.pages.dev/es/">
+<link rel="alternate" hreflang="x-default" href="https://gjallarhorn.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gjallarhorn">
+<meta property="og:title" content="Gjallarhorn | Exhibición 3D inmersiva">
+<meta property="og:description" content="La Era Vikinga en Europa, 793-1066. Una exhibición 3D inmersiva.">
+<meta property="og:url" content="https://gjallarhorn.pages.dev/es/">
+<meta property="og:image" content="https://gjallarhorn.pages.dev/assets/og.jpg">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gjallarhorn | Exhibición 3D inmersiva">
+<meta name="twitter:description" content="La Era Vikinga en Europa, 793-1066. Una exhibición 3D inmersiva.">
+<meta name="twitter:image" content="https://gjallarhorn.pages.dev/assets/og.jpg">
+<link rel="preload" href="../fonts/zodiak-700-norm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/sentient-400-norm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/viking-warrior.glb" as="fetch" crossorigin>
+<link rel="preload" href="../assets/studio.hdr" as="fetch" crossorigin>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<a class="skip" href="#story">Ir al texto</a>
+
+<div class="stage" aria-hidden="true"><canvas id="scene"></canvas></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="loader" id="loader">
+  <p class="loader-mark">Gjallarhorn</p>
+  <div class="loader-track"><span class="loader-bar" id="loader-bar"></span></div>
+  <p class="loader-hint">Preparando la sala</p>
+</div>
+
+<header class="masthead">
+  <p class="masthead-title">La Era Vikinga en Europa</p>
+  <div class="masthead-right">
+    <p class="masthead-years">793&#8208;1066</p>
+    <a class="lang-link" href="../" hreflang="en" lang="en" title="English version">EN</a>
+  </div>
+</header>
+
+<p class="scroll-cue" id="scrollCue">Desliza para comenzar</p>
+
+<main id="story">
+  <section class="panel" data-panel aria-labelledby="hero-title">
+    <div class="panel-inner">
+      <h1 class="display" id="hero-title">La Tormenta<br>del <em>Norte</em></h1>
+      <p class="lead">En el año 793, un monasterio en una isla tranquila de Inglaterra descubrió que el mar tenía dientes.</p>
+      <button class="more" type="button" aria-expanded="false" aria-controls="hero-more" data-more>Leer más</button>
+      <div class="more-body" id="hero-more" hidden data-more-body>
+        <p>
+          <span class="dropcap" aria-hidden="true">L</span>os norteños no marchaban. Llegaban. Un drakkar, luego cuarenta, encallados
+          antes de que a alguien se le ocurriera tocar la campana. Su ventaja nunca fueron los números: era leer el clima,
+          la logística y una falta total de interés en una pelea justa.
+        </p>
+        <p>
+          Una tripulación vikinga podía cruzar mar abierto, vaciar un asentamiento y desaparecer antes de que el señor
+          local terminara de explicar que eso no estaba permitido.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel aria-labelledby="raiders-title">
+    <div class="panel-inner">
+      <h2 class="display display-sm" id="raiders-title"><span class="over">Asaltantes del</span>Fiordo&nbsp;Sin&nbsp;Fin</h2>
+      <p class="subtitle">La maquinaria de guerra vikinga, en breve</p>
+      <p class="dropcap-p">
+        <span class="dropcap" aria-hidden="true">C</span>argaban hachas porque las buenas herramientas se tienen, y las usaban porque
+        la alternativa era la agricultura. Sus barcos calaban un metro: un río era una carretera y una playa era
+        un puerto. Nadie construye murallas contra una costa.
+      </p>
+      <p class="caption">Velocidad, clima y una sana falta de respeto por la pelea justa.</p>
+    </div>
+  </section>
+
+  <section class="panel" data-panel aria-labelledby="lindisfarne-title">
+    <div class="panel-inner">
+      <h2 class="display display-sm" id="lindisfarne-title"><span class="over">La <em>Caída</em> de</span>Lindisfarne</h2>
+      <p class="subtitle">Inglaterra en llamas, 793&#8208;865</p>
+      <p class="dropcap-p">
+        <span class="dropcap" aria-hidden="true">L</span>indisfarne, 8 de junio de 793. Un monasterio sin defensa, lleno de oro y de
+        hombres que nunca habían sostenido un arma. El saqueo duró un día y resonó mil años. Después Iona, después
+        Jarrow, después toda la costa.
+      </p>
+      <p class="dropcap-p">
+        <span class="dropcap" aria-hidden="true">L</span>os reinos respondieron como responden los reinos: pagando. El Danegeld
+        compró paz a plazos, hasta que alguien notó que pagarle al enemigo lo hace más grande. Cayó York. Se trazó
+        el Danelaw. Inglaterra quedó partida por un tratado que nadie allí había firmado.
+      </p>
+      <p class="caption">Pagarles no hizo a los asaltantes más pequeños.</p>
+    </div>
+  </section>
+
+  <section class="panel" data-panel aria-labelledby="stamford-title">
+    <div class="panel-inner">
+      <h2 class="display display-sm" id="stamford-title"><span class="over">La <em>Muerte</em> que</span>Salvó&nbsp;a&nbsp;Inglaterra</h2>
+      <p class="subtitle">Stamford Bridge, septiembre de 1066</p>
+      <p class="dropcap-p">
+        <span class="dropcap" aria-hidden="true">H</span>arald Hardrada llega a tomar lo que considera suyo, y se va de una forma que
+        no requiere negociación. En algún punto del barro, una flecha, una garganta, y la Era Vikinga terminó.
+      </p>
+      <p class="dropcap-p">
+        <span class="dropcap" aria-hidden="true">I</span>nglaterra celebra tres semanas, y luego recuerda que Guillermo de Normandía
+        también venía en camino. Lo que salvó a Inglaterra de los norteños no fue un ejército. Fue el calendario,
+        y después dejó de serlo.
+      </p>
+      <p class="caption">La Era Vikinga no terminó con un tratado. Terminó con un cadáver.</p>
+    </div>
+  </section>
+
+  <section class="panel" data-panel aria-labelledby="legacy-title">
+    <div class="panel-inner">
+      <h2 class="display display-sm" id="legacy-title"><span class="over">El <em>Legado</em> de los</span>Norteños</h2>
+      <p class="subtitle">Qué sobrevivió de verdad</p>
+      <p class="dropcap-p">
+        <span class="dropcap" aria-hidden="true">P</span>erdieron. Y aun así ganaron. Sus palabras siguen en el idioma, sus sufijos
+        siguen en el mapa y sus costumbres legales duraron más que sus reyes. En algún punto del camino, los
+        asaltantes se volvieron la gente que se queja del clima.
+      </p>
+      <p class="caption">Perdieron la guerra y reescribieron el diccionario.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="closing" aria-labelledby="credits-title">
+  <div class="closing-inner">
+    <h2 class="display display-xs" id="credits-title"><span class="over">Una exhibición de</span>Karen&nbsp;Gil</h2>
+    <ul class="credits">
+      <li><span>Modelo 3D</span> illustros, <a href="https://sketchfab.com/" rel="noopener">Viking Warrior en Sketchfab</a> (licencia Free Standard)</li>
+      <li><span>Entorno</span> studio_small_09, Poly Haven (CC0)</li>
+      <li><span>Tipografías</span> Zodiak y Sentient, Indian Type Foundry (licencia libre)</li>
+      <li><span>Sitio</span> <a href="https://nheradev.com" rel="noopener">nheradev.com</a>, parte de mi portafolio</li>
+    </ul>
+    <p class="demo">Página de demostración para portafolio. Ningún dato es recogido ni enviado.</p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/scene.js"></script>
+<script>
+  document.querySelectorAll('[data-more]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var body = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!body) return;
+      var open = body.hasAttribute('hidden');
+      if (open) body.removeAttribute('hidden');
+      else body.setAttribute('hidden', '');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Leer menos' : 'Leer más';
+    });
+  });
+
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
+  var cue = document.getElementById('scrollCue');
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ticking = false;
+
+  function updatePanels() {
+    ticking = false;
+    var mid = innerHeight / 2;
+    panels.forEach(function (p) {
+      var inner = p.querySelector('.panel-inner');
+      if (!inner) return;
+      var r = p.getBoundingClientRect();
+      var dist = Math.abs(r.top + r.height / 2 - mid);
+      var fade = Math.max(0, Math.min(1, 1 - dist / (innerHeight * 0.55)));
+      inner.style.opacity = reduced ? 1 : fade.toFixed(3);
+      inner.style.transform = reduced ? 'none' : 'translateY(' + ((1 - fade) * 24).toFixed(1) + 'px)';
+      inner.style.visibility = fade < 0.02 ? 'hidden' : 'visible';
+    });
+    if (cue) cue.classList.toggle('is-gone', scrollY > 80);
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updatePanels);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  updatePanels();
+</script>
+</body>
+</html>

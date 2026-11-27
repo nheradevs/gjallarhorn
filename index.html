@@ -4,11 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gjallarhorn | Immersive 3D Exhibition</title>
-<meta name="description" content="The Viking Age in Europe, 793-1066. An immersive 3D exhibition about the Northmen who arrived by sea, took what they wanted, and left their words behind.">
+<meta name="description" content="The Viking Age in Europe, 793-1066: an immersive 3D exhibition about the Northmen who arrived by sea, took what they wanted and left their words behind.">
 <meta name="author" content="Karen Gil">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Cpath d='M18 46V22l14 14 14-14v24' fill='none' stroke='%23fff2df' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1a1a1d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231a1a1d'/%3E%3Cpath d='M18 46V22l14 14 14-14v24' fill='none' stroke='%23fff2df' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://gjallarhorn.pages.dev/">
+<link rel="alternate" hreflang="en" href="https://gjallarhorn.pages.dev/">
+<link rel="alternate" hreflang="es" href="https://gjallarhorn.pages.dev/es/">
+<link rel="alternate" hreflang="x-default" href="https://gjallarhorn.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gjallarhorn">
 <meta property="og:title" content="Gjallarhorn | Immersive 3D Exhibition">
@@ -16,12 +19,13 @@
 <meta property="og:url" content="https://gjallarhorn.pages.dev/">
 <meta property="og:image" content="https://gjallarhorn.pages.dev/assets/og.jpg">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gjallarhorn | Immersive 3D Exhibition">
 <meta name="twitter:description" content="The Viking Age in Europe, 793-1066. An immersive 3D exhibition.">
 <meta name="twitter:image" content="https://gjallarhorn.pages.dev/assets/og.jpg">
-<link rel="preload" href="fonts/cinzel-600-norm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/ebgaramond-400-norm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/zodiak-700-norm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sentient-400-norm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/viking-warrior.glb" as="fetch" crossorigin>
 <link rel="preload" href="assets/studio.hdr" as="fetch" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
@@ -29,38 +33,34 @@
 <body>
 <a class="skip" href="#story">Skip to the text</a>
 
-<!-- 3D stage -->
-<div class="stage" aria-hidden="true">
-  <canvas id="scene"></canvas>
-</div>
-
+<div class="stage" aria-hidden="true"><canvas id="scene"></canvas></div>
 <div class="grain" aria-hidden="true"></div>
 
-<!-- Loader -->
 <div class="loader" id="loader">
   <p class="loader-mark">Gjallarhorn</p>
   <div class="loader-track"><span class="loader-bar" id="loader-bar"></span></div>
   <p class="loader-hint">Preparing the hall</p>
 </div>
 
-<!-- Fixed masthead -->
 <header class="masthead">
-  <p class="masthead-title">The Viking Age in Europe<span class="dash">&#8208;</span></p>
-  <p class="masthead-years">793&#8208;1066</p>
+  <p class="masthead-title">The Viking Age in Europe</p>
+  <div class="masthead-right">
+    <p class="masthead-years">793&#8208;1066</p>
+    <a class="lang-link" href="es/" hreflang="es" lang="es" title="Versión en español">ES</a>
+  </div>
 </header>
 
 <p class="scroll-cue" id="scrollCue">Scroll to start experience</p>
 
 <main id="story">
-  <!-- HERO -->
-  <section class="panel panel-hero" data-panel>
+  <section class="panel" data-panel aria-labelledby="hero-title">
     <div class="panel-inner">
-      <h1 class="display">The Storm<br>from the<br><em>North</em></h1>
+      <h1 class="display" id="hero-title">The Storm<br>from the<br><em>North</em></h1>
       <p class="lead">In the year 793, a monastery on a quiet English island discovered that the sea had teeth.</p>
-      <button class="more" type="button" aria-expanded="false" data-more>Read more</button>
-      <div class="more-body" hidden data-more-body>
+      <button class="more" type="button" aria-expanded="false" aria-controls="hero-more" data-more>Read more</button>
+      <div class="more-body" id="hero-more" hidden data-more-body>
         <p>
-          <span class="dropcap">T</span>he Northmen did not march. They arrived. One longship, then forty, beached
+          <span class="dropcap" aria-hidden="true">T</span>The Northmen did not march. They arrived. One longship, then forty, beached
           before anyone thought to ring a bell. Their advantage was never numbers: it was weather reading,
           logistics, and a total lack of interest in a fair fight.
         </p>
@@ -72,34 +72,30 @@
     </div>
   </section>
 
-  <!-- 1 -->
-  <section class="panel" data-panel>
+  <section class="panel" data-panel aria-labelledby="raiders-title">
     <div class="panel-inner">
-      <p class="kicker">Raiders of the</p>
-      <h2 class="display display-sm">Endless&nbsp;Fjord</h2>
+      <h2 class="display display-sm" id="raiders-title"><span class="over">Raiders of the</span>Endless&nbsp;Fjord</h2>
       <p class="subtitle">The Viking war machine, briefly</p>
       <p class="dropcap-p">
-        <span class="dropcap">T</span>hey carried axes because good tools are worth owning, and used them because
+        <span class="dropcap" aria-hidden="true">T</span>hey carried axes because good tools are worth owning, and used them because
         the alternative was farming. Their ships drew a metre of water, which meant a river was a road and a
-        beach was a harbour. Nobody built walls against a coastline.
+        beach was a harbour. Nobody builds walls against a coastline.
       </p>
       <p class="caption">Speed, weather, and a healthy disrespect for a fair fight.</p>
     </div>
   </section>
 
-  <!-- 2 -->
-  <section class="panel" data-panel>
+  <section class="panel" data-panel aria-labelledby="lindisfarne-title">
     <div class="panel-inner">
-      <p class="kicker">The <em>Fall</em> of</p>
-      <h2 class="display display-sm">Lindisfarne</h2>
+      <h2 class="display display-sm" id="lindisfarne-title"><span class="over">The <em>Fall</em> of</span>Lindisfarne</h2>
       <p class="subtitle">England in flames, 793&#8208;865</p>
       <p class="dropcap-p">
-        <span class="dropcap">L</span>indisfarne, 8 June 793. A monastery, undefended, full of gold and men who
+        <span class="dropcap" aria-hidden="true">L</span>indisfarne, 8 June 793. A monastery, undefended, full of gold and men who
         had never held a weapon. The raid lasted a day and echoed for a thousand years. Then Iona, then Jarrow,
         then the whole coast.
       </p>
       <p class="dropcap-p">
-        <span class="dropcap">T</span>he kingdoms responded the way kingdoms usually do: by paying. Danegeld
+        <span class="dropcap" aria-hidden="true">T</span>he kingdoms responded the way kingdoms usually do: by paying. Danegeld
         bought peace in instalments, right up until someone noticed that paying your enemy makes him bigger.
         York fell. The Danelaw was drawn. England was split by a treaty nobody there had signed.
       </p>
@@ -107,18 +103,16 @@
     </div>
   </section>
 
-  <!-- 3 -->
-  <section class="panel" data-panel>
+  <section class="panel" data-panel aria-labelledby="stamford-title">
     <div class="panel-inner">
-      <p class="kicker">The <em>Death</em> that</p>
-      <h2 class="display display-sm">Saved&nbsp;England</h2>
+      <h2 class="display display-sm" id="stamford-title"><span class="over">The <em>Death</em> that</span>Saved&nbsp;England</h2>
       <p class="subtitle">Stamford Bridge, September 1066</p>
       <p class="dropcap-p">
-        <span class="dropcap">H</span>arald Hardrada arrives to take what he considers his, and leaves in a way
+        <span class="dropcap" aria-hidden="true">H</span>arald Hardrada arrives to take what he considers his, and leaves in a way
         that requires no negotiation. Somewhere in the mud, one arrow, one throat, and the Viking Age is over.
       </p>
       <p class="dropcap-p">
-        <span class="dropcap">E</span>ngland celebrates for three weeks, then remembers that William of Normandy
+        <span class="dropcap" aria-hidden="true">E</span>ngland celebrates for three weeks, then remembers that William of Normandy
         was also on the way. What saved England from the Northmen was not an army. It was timing, and then it
         wasn't.
       </p>
@@ -126,42 +120,38 @@
     </div>
   </section>
 
-  <!-- 4 -->
-  <section class="panel" data-panel>
+  <section class="panel" data-panel aria-labelledby="legacy-title">
     <div class="panel-inner">
-      <p class="kicker">The <em>Legacy</em> of the</p>
-      <h2 class="display display-sm">Northmen</h2>
+      <h2 class="display display-sm" id="legacy-title"><span class="over">The <em>Legacy</em> of the</span>Northmen</h2>
       <p class="subtitle">What actually survived</p>
       <p class="dropcap-p">
-        <span class="dropcap">T</span>hey lost. And then they won anyway. Their words are still in the language,
+        <span class="dropcap" aria-hidden="true">T</span>hey lost. And then they won anyway. Their words are still in the language,
         their suffixes are still on the map, and their law habits outlived their kings. Somewhere in the process,
         the raiders became the people who complain about the weather.
       </p>
       <p class="caption">They lost the war and rewrote the dictionary.</p>
     </div>
   </section>
-
-  <!-- Footer panel -->
-  <footer class="panel panel-credits" data-panel>
-    <div class="panel-inner">
-      <p class="kicker">An exhibition by</p>
-      <h2 class="display display-xs">Karen&nbsp;Gil</h2>
-      <ul class="credits">
-        <li><span>3D model</span> illustros, <a href="https://sketchfab.com/" rel="noopener">Viking Warrior on Sketchfab</a> (Free Standard license)</li>
-        <li><span>Environment</span> studio_small_09, Poly Haven (CC0)</li>
-        <li><span>Site</span> <a href="https://nheradev.com" rel="noopener">nheradev.com</a> &#183; part of my portfolio</li>
-      </ul>
-      <p class="demo">Demo page for a portfolio. No data is collected or sent.</p>
-    </div>
-  </footer>
 </main>
+
+<footer class="closing" aria-labelledby="credits-title">
+  <div class="closing-inner">
+    <h2 class="display display-xs" id="credits-title"><span class="over">An exhibition by</span>Karen&nbsp;Gil</h2>
+    <ul class="credits">
+      <li><span>3D model</span> illustros, <a href="https://sketchfab.com/" rel="noopener">Viking Warrior on Sketchfab</a> (Free Standard license)</li>
+      <li><span>Environment</span> studio_small_09, Poly Haven (CC0)</li>
+      <li><span>Typefaces</span> Zodiak and Sentient, Indian Type Foundry (free license)</li>
+      <li><span>Site</span> <a href="https://nheradev.com" rel="noopener">nheradev.com</a>, part of my portfolio</li>
+    </ul>
+    <p class="demo">Demo page for a portfolio. No data is collected or sent.</p>
+  </div>
+</footer>
 
 <script type="module" src="assets/scene.js"></script>
 <script>
-  // "Read more" and panel reveal, no framework
   document.querySelectorAll('[data-more]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var body = btn.parentElement.querySelector('[data-more-body]');
+      var body = document.getElementById(btn.getAttribute('aria-controls'));
       if (!body) return;
       var open = body.hasAttribute('hidden');
       if (open) body.removeAttribute('hidden');
@@ -171,8 +161,6 @@
     });
   });
 
-  // Panels crossfade by their distance to the viewport centre, so a leaving
-  // panel never leaks its tail over the next one.
   var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
   var cue = document.getElementById('scrollCue');
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -185,8 +173,7 @@
       var inner = p.querySelector('.panel-inner');
       if (!inner) return;
       var r = p.getBoundingClientRect();
-      var centre = r.top + r.height / 2;
-      var dist = Math.abs(centre - mid);
+      var dist = Math.abs(r.top + r.height / 2 - mid);
       var fade = Math.max(0, Math.min(1, 1 - dist / (innerHeight * 0.55)));
       inner.style.opacity = reduced ? 1 : fade.toFixed(3);
       inner.style.transform = reduced ? 'none' : 'translateY(' + ((1 - fade) * 24).toFixed(1) + 'px)';
@@ -200,7 +187,6 @@
     ticking = true;
     requestAnimationFrame(updatePanels);
   }
-
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   updatePanels();

@@ -63,7 +63,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 pmrem.compileEquirectangularShader();
 
 new HDRLoader().load(
-  'assets/studio.hdr',
+  '/assets/studio.hdr',
   (hdr) => {
     hdr.mapping = THREE.EquirectangularReflectionMapping;
     const env = pmrem.fromEquirectangular(hdr).texture;
@@ -143,7 +143,7 @@ gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 let model = null;
 
 gltfLoader.load(
-  'assets/viking-warrior.glb',
+  '/assets/viking-warrior.glb',
   (gltf) => {
     model = gltf.scene;
 
