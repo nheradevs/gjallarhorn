@@ -228,3 +228,28 @@ h2.display-xs{font-size:clamp(1.5rem,3vw,2.3rem)}
   .scroll-cue{display:none}
   .loader{transition:none}
 }
+
+/* ---------- 404 ---------- */
+.nf{
+  position:relative;z-index:10;
+  min-height:100svh;display:grid;align-content:center;justify-items:start;
+  gap:1.1rem;max-width:34rem;
+  padding:clamp(4rem,12vh,8rem) var(--gutter);
+}
+.nf-mark{width:44px;height:44px;color:var(--text);opacity:.9;margin-bottom:.4rem}
+.nf h1.display{font-size:clamp(1.85rem,3.8vw,2.9rem);line-height:1.1;margin:.1em 0 .2em}
+.nf .lead{margin:0}
+.nf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;margin-top:.8rem}
+.nf-alt{
+  font-family:var(--display);font-size:.74rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--text-label);text-decoration:none;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:.2rem;
+}
+.nf-alt:hover{color:var(--text);border-bottom-color:var(--text)}
+.nf .demo{margin-top:1.4rem}
+
+@media (max-width:820px){
+  .nf{justify-items:start;min-height:100svh}
+  .nf-actions{flex-direction:column;align-items:flex-start;gap:1rem}
+}
