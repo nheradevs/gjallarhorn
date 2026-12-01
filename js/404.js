@@ -38,9 +38,12 @@
   var meta = document.querySelector('meta[name="description"]');
 
   var param = new URLSearchParams(location.search).get('lang');
+  var inSpanishPath = location.pathname === '/es' || location.pathname.indexOf('/es/') === 0;
+  var prefersSpanish = (navigator.language || 'en').toLowerCase().indexOf('es') === 0;
+
   var lang = param === 'es' || param === 'en'
     ? param
-    : ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+    : (inSpanishPath || prefersSpanish ? 'es' : 'en');
 
   var d = T[lang];
   root.lang = lang;
