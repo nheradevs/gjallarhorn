@@ -195,10 +195,12 @@ gltfLoader.load(
 );
 
 /* ---------- Loop ---------- */
-const clock = new THREE.Clock();
+const timer = new THREE.Timer();
+timer.connect(document);
 
-function frame() {
-  const dt = Math.min(clock.getDelta(), 0.05);
+function frame(timestamp) {
+  timer.update(timestamp);
+  const dt = Math.min(timer.getDelta(), 0.05);
 
   if (!prefersReduced) {
     progress += (targetProgress - progress) * Math.min(1, dt * 6);
@@ -212,7 +214,7 @@ function frame() {
 
   // Slow breathing light so the metal keeps living even when idle
   if (!prefersReduced) {
-    const t = clock.elapsedTime;
+    const t = timer.getElapsed();
     point.intensity = 22 + Math.sin(t * 0.6) * 2.2;
     bloom.strength = 0.22 + Math.sin(t * 0.4) * 0.02;
   }
